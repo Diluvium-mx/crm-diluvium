@@ -31,7 +31,7 @@ describe("isMisspelled", () => {
   });
 
   it("no marca la marca, lugares, siglas ni unidades", () => {
-    expect(bad("Diluvium en Los Mochis, Mazatlán y Culiacán, Sinaloa. Ok, el IVA va aparte; mide 240 cm.")).toEqual([]);
+    expect(bad("Diluvium está en Los Mochis y envía a Mazatlán y Culiacán, Sinaloa. Ok, el IVA va aparte; mide 240 cm.")).toEqual([]);
   });
 
   it("marca atajos de chat y letras sueltas que no son palabras", () => {
