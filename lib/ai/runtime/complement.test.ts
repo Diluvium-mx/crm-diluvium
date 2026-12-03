@@ -10,7 +10,7 @@ describe("señal «nada que agregar» (complemento de un workflow, 30-sep-2026)"
     expect(parseBrainOutput("[ NADA_QUE_AGREGAR ]")).toEqual({ kind: "nothing" });
     expect(parseBrainOutput("[nada que agregar]")).toEqual({ kind: "nothing" });
     expect(parseBrainOutput("[ TRANSFERIR ]")).toEqual({ kind: "reply", text: "", handover: true });
-    expect(parseBrainOutput(`Somos de Mazatlán. ${NOTHING_TOKEN}`)).toEqual({ kind: "reply", text: "Somos de Mazatlán.", handover: false });
+    expect(parseBrainOutput(`Somos de Los Mochis. ${NOTHING_TOKEN}`)).toEqual({ kind: "reply", text: "Somos de Los Mochis.", handover: false });
     expect(parseBrainOutput("   ")).toEqual({ kind: "empty" });
   });
 
@@ -60,15 +60,15 @@ describe("notas del modo complemento", () => {
 
 describe("withoutClosingQuestions: el complemento no pregunta", () => {
   it("quita la pregunta final y conserva la información", () => {
-    expect(withoutClosingQuestions(["Somos de Mazatlán, Sinaloa, y enviamos a todo México. ¿De dónde nos escribe?"])).toEqual({
-      keep: ["Somos de Mazatlán, Sinaloa, y enviamos a todo México."],
+    expect(withoutClosingQuestions(["Somos de Los Mochis, Sinaloa, y enviamos a todo México. ¿De dónde nos escribe?"])).toEqual({
+      keep: ["Somos de Los Mochis, Sinaloa, y enviamos a todo México."],
       dropped: ["¿De dónde nos escribe?"],
     });
   });
 
   it("quita el mensaje que solo era pregunta (con emoji al final)", () => {
-    expect(withoutClosingQuestions(["Somos de Mazatlán 📍", "¿Le gustaría que le cotice? 😊"])).toEqual({
-      keep: ["Somos de Mazatlán 📍"],
+    expect(withoutClosingQuestions(["Somos de Los Mochis 📍", "¿Le gustaría que le cotice? 😊"])).toEqual({
+      keep: ["Somos de Los Mochis 📍"],
       dropped: ["¿Le gustaría que le cotice? 😊"],
     });
   });
@@ -94,7 +94,7 @@ describe("withoutClosingQuestions: el complemento no pregunta", () => {
   });
 
   it("sin preguntas, todo sale igual", () => {
-    expect(withoutClosingQuestions(["Somos de Mazatlán.", "Enviamos gratis."])).toEqual({ keep: ["Somos de Mazatlán.", "Enviamos gratis."], dropped: [] });
+    expect(withoutClosingQuestions(["Somos de Los Mochis.", "Enviamos gratis."])).toEqual({ keep: ["Somos de Los Mochis.", "Enviamos gratis."], dropped: [] });
   });
 });
 

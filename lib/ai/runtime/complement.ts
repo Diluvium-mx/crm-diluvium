@@ -65,7 +65,7 @@ export function partialNote(workflowName: string): string {
 
 // Lo que va al final de una pregunta: espacios, signos y emojis (no letras ni números).
 const TAIL = /[^\p{L}\p{N}]*$/u;
-// Fin de oración antes de una pregunta sin «¿» ("Somos de Mazatlán. Le interesa?").
+// Fin de oración antes de una pregunta sin «¿» ("Somos de Los Mochis. Le interesa?").
 const SENTENCE_END = /[.!…\n]/gu;
 
 // Quita la pregunta con que termina un texto («¿…?» o, sin «¿», la última oración que termina en
@@ -86,8 +86,8 @@ export function dropClosingQuestion(text: string): string | null {
 
 /**
  * Modo complemento: el Agente IA no pregunta (el workflow ya marcó el siguiente paso). Quita la
- * pregunta final de cada mensaje («Somos de Mazatlán. ¿De dónde nos escribe?» → «Somos de
- * Mazatlán.») y los mensajes que solo eran pregunta. `dropped`: lo que no sale (para el registro).
+ * pregunta final de cada mensaje («Somos de Los Mochis. ¿De dónde nos escribe?» → «Somos de
+ * Los Mochis.») y los mensajes que solo eran pregunta. `dropped`: lo que no sale (para el registro).
  */
 export function withoutClosingQuestions(bubbles: readonly string[]): { keep: string[]; dropped: string[] } {
   const keep: string[] = [];
