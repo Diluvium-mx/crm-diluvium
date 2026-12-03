@@ -7,7 +7,7 @@ describe("pregunta sin contestar (3-oct-2026)", () => {
   it("closingQuestion: la pregunta final, con o sin «¿»; null si no termina en pregunta", () => {
     expect(closingQuestion(PREGUNTA)).toBe(PREGUNTA);
     expect(closingQuestion("Estamos en Los Mochis. ¿Usted tiene problemas de inundaciones? 🙂")).toBe("¿Usted tiene problemas de inundaciones? 🙂");
-    expect(closingQuestion("Somos de Mazatlán. Le interesa?")).toBe("Le interesa?");
+    expect(closingQuestion("Somos de Los Mochis. Le interesa?")).toBe("Le interesa?");
     expect(closingQuestion("Estamos en Los Mochis, Sinaloa.")).toBeNull();
   });
 
